@@ -121,23 +121,34 @@ function unlockAudio() {
     }
 }
 
-function playSuccessSound() {
+async function playSuccessSound() {
+    unlockAudio();
     if (!audioContext) return;
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const now = audioContext.currentTime;
+    if (audioContext.state === "suspended") {
+        await audioContext.resume().catch(() => {});
+    }
+    if (audioContext.state !== "running") return;
 
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(660, now);
-    oscillator.frequency.exponentialRampToValueAtTime(990, now + 0.12);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.18, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-    oscillator.start(now);
-    oscillator.stop(now + 0.2);
+    const now = audioContext.currentTime + 0.01;
+    const playTone = (frequency, start, duration, volume) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const end = start + duration;
+
+        oscillator.type = "square";
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, end);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(start);
+        oscillator.stop(end + 0.01);
+    };
+
+    playTone(880, now, 0.07, 0.24);
+    playTone(1320, now + 0.075, 0.11, 0.28);
 }
 
 function revealApp() {

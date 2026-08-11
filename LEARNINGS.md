@@ -59,3 +59,10 @@
 - 現在の実装が対応するのはEAN-13、EAN-8、Code 128、Code 39、UPC-A、UPC-E。QRコードは未対応。
 - カメラ撮影後を想定した一連テストをWebKit/iPhone 13相当で実施し、画像復号→結果表示→5秒重複排除→2件表示→再読込後の履歴保持→履歴クリア→実行時エラーなしの9項目すべてPASS。
 - 証跡は`_playtest/camera-simulation-report.md`と`05-camera-sim-ean13.png`〜`07-camera-sim-history-reload.png`。実機固有のカメラ権限、光量、ピント、手ブレは対象外。
+
+## 2026-08-11 成功音・履歴スクロール改善
+
+- 読み取り成功音を880Hz→1320Hzの短い二音へ変更し、音量と輪郭を上げて「ピコッ」と認識しやすくした。
+- スキャン画面全体で縦方向の`touch-action: pan-y`を許可し、「↓ 下へスクロールしてGETを確認」の案内を追加した。
+- WebKitのコンパクトiPhone相当（390×667）で、成功音2音の発火、69pxの縦スクロール、読み取り値表示、実行時エラー0件を確認した。
+- `game-harness.sh`は全項目PASS、セキュリティスキャンはCritical/Warningともに0件。
