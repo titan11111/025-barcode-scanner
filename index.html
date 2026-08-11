@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#ff4f9a">
+    <title>SCAN &amp; POP!｜バーコードスキャナー</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="pop-dot dot-one" aria-hidden="true"></div>
+    <div class="pop-dot dot-two" aria-hidden="true"></div>
+    <div class="pop-star star-one" aria-hidden="true">★</div>
+    <div class="pop-star star-two" aria-hidden="true">✦</div>
+
+    <section id="titleScreen" class="title-screen" aria-labelledby="title-heading">
+        <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+        <div class="title-card">
+            <p class="eyebrow">BARCODE HUNTER</p>
+            <div class="barcode-mascot" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h1 id="title-heading"><span>SCAN</span> &amp; POP!</h1>
+            <p class="title-copy">かざして、ピコッ。<br><strong>数字をキャッチ！</strong></p>
+            <div class="how-to" aria-label="遊び方">
+                <span><b>1</b> カメラをON</span>
+                <span><b>2</b> バーコードに向ける</span>
+                <span><b>3</b> 数字をGET!</span>
+            </div>
+            <button id="enterBtn" class="pop-button primary" type="button">
+                <span>スキャンをはじめる</span><b>GO!</b>
+            </button>
+            <p class="privacy-note">🔒 映像は端末の中だけで処理します</p>
+        </div>
+    </section>
+
+    <main id="app" class="app-shell" aria-hidden="true">
+        <header class="app-header">
+            <div>
+                <p class="mini-label">BARCODE HUNTER</p>
+                <h2>SCAN <span>&amp; POP!</span></h2>
+            </div>
+            <button id="clearBtn" class="icon-button" type="button" aria-label="読み取り履歴を消す">↻</button>
+        </header>
+
+        <section class="scanner-card">
+            <div class="scanner-topline">
+                <span class="live-pill">● LIVE SCAN</span>
+                <span id="countBadge" class="count-badge">GET 0</span>
+            </div>
+            <div id="scanner" class="scanner-view" aria-label="カメラ映像">
+                <div class="scan-guide" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                    <span class="scan-line"></span>
+                </div>
+                <p id="cameraPlaceholder">バーコードを枠の中に<br>近づけてね！</p>
+            </div>
+            <p id="status" class="status ready" role="status">カメラを準備しています...</p>
+        </section>
+
+        <div class="controls">
+            <button id="startBtn" class="pop-button primary" type="button">📷 カメラ ON</button>
+            <button id="stopBtn" class="pop-button stop" type="button" hidden>■ ストップ</button>
+        </div>
+
+        <section class="results" aria-labelledby="results-heading">
+            <div class="results-heading">
+                <div>
+                    <p class="mini-label">YOUR COLLECTION</p>
+                    <h3 id="results-heading">GETした数字</h3>
+                </div>
+                <span aria-hidden="true">★</span>
+            </div>
+            <div id="results-list" class="results-list" data-scrollable>
+                <p class="empty-message">まだ空っぽ。<br>最初のバーコードを見つけよう！</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="quagga.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
